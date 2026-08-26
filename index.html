@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Enterprise Trading Code Store | Secure Purchase</title>
+    <!-- Importing Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Fira Code', 'Courier New', Courier, monospace, sans-serif;
         }
 
         body {
@@ -22,6 +23,7 @@
             padding: 20px;
             position: relative;
             overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         /* Trading Chart Themed Background Grid */
@@ -92,20 +94,22 @@
             letter-spacing: 1.5px;
             margin-bottom: 18px;
             border: 1px solid rgba(14, 165, 233, 0.35);
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
+        /* Premium Styled Main Heading */
         h1 {
             color: #ffffff;
-            font-size: 26px;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .description {
-            font-size: 14px;
-            line-height: 1.7;
-            color: #94a3b8;
+            font-size: 27px;
             margin-bottom: 25px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.8px;
+            line-height: 1.4;
+            background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
         }
 
         .features-list {
@@ -116,6 +120,7 @@
             border-radius: 12px;
             border-left: 4px solid #38bdf8;
             border-top: 1px solid rgba(255, 255, 128, 0.05);
+            font-family: 'Courier New', Courier, monospace;
         }
 
         .features-list li {
@@ -137,36 +142,26 @@
             gap: 16px;
         }
 
-        /* Light Frame Liquid Glass Buttons */
+        /* Light Frame Liquid Glass Telegram Button */
         .btn {
             width: 100%;
             padding: 16px;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
             border-radius: 12px;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-align: center;
             text-decoration: none;
-            display: inline-block;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
             position: relative;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-        }
-
-        .btn-price {
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(2, 132, 199, 0.4));
-            color: #ffffff;
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            box-shadow: 0 8px 32px rgba(14, 165, 233, 0.2);
-            font-family: inherit;
-        }
-
-        .btn-price:hover {
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.35), rgba(2, 132, 199, 0.6));
-            border-color: rgba(56, 189, 248, 0.9);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 40px rgba(14, 165, 233, 0.4);
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         .btn-telegram {
@@ -183,91 +178,31 @@
             box-shadow: 0 12px 40px rgba(34, 158, 217, 0.4);
         }
 
-        /* Modal Popup Styling */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(3, 7, 18, 0.85);
-            backdrop-filter: blur(8px);
-            justify-content: center;
+        .btn-main-text {
+            display: flex;
             align-items: center;
-            z-index: 1000;
-            padding: 15px;
+            gap: 10px;
+            font-size: 17px;
+            letter-spacing: 0.5px;
         }
 
-        .modal-content {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 30px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 480px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+        .btn-telegram svg {
+            width: 22px;
+            height: 22px;
+            fill: #38bdf8;
+            transition: fill 0.3s ease;
         }
 
-        .modal-content h3 {
-            color: #fff;
-            margin-bottom: 8px;
-            font-size: 20px;
+        .btn-telegram:hover svg {
+            fill: #ffffff;
         }
 
-        .network-tag {
-            font-size: 13px;
-            color: #38bdf8;
-            margin-bottom: 20px;
-            background: rgba(56, 189, 248, 0.1);
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-        }
-
-        .crypto-box {
-            background: #020617;
-            border: 1px solid #1e293b;
-            padding: 15px;
-            border-radius: 8px;
-            font-family: monospace;
-            font-size: 15px;
-            color: #38bdf8;
-            word-break: break-all;
-            margin-bottom: 20px;
-            user-select: all;
-        }
-
-        .copy-btn {
-            background: rgba(37, 99, 235, 0.3);
-            border: 1px solid rgba(59, 130, 246, 0.5);
-            color: #fff;
-            margin-bottom: 12px;
-        }
-
-        .copy-btn:hover {
-            background: rgba(37, 99, 235, 0.5);
-        }
-
-        .close-btn {
-            background: rgba(239, 68, 68, 0.3);
-            border: 1px solid rgba(239, 68, 68, 0.5);
-            color: #fff;
-        }
-        
-        .close-btn:hover {
-            background: rgba(239, 68, 68, 0.5);
-        }
-
-        .copy-alert {
-            color: #38bdf8;
-            font-size: 13px;
-            margin-top: 5px;
-            display: none;
+        .sub-price-text {
+            font-size: 12.5px;
+            color: #94a3b8;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
     </style>
 </head>
@@ -284,10 +219,7 @@
         <!-- Details Section -->
         <div class="content-box">
             <span class="badge">SECURE TRADING ENGINE</span>
-            <h1>High-Performance Binary & Forex Trading Automation</h1>
-            <p class="description">
-                Ei JavaScript code-ti completely optimized, high-speed ebong error-free. Apnar trading platform-e professional features add korar jonno eta perfect solution. Instant delivery ebong full setup support paben.
-            </p>
+            <h1>QUOTEX NEW UPDATE UIX APK EXTENSION</h1>
 
             <ul class="features-list">
                 <li>📈 ▫️ DEMO ACCOUNT TO LIVE ACCOUNT</li>
@@ -300,53 +232,20 @@
                 <li>🛡️ ▫️ 1 YEAR UPDATE CODE & UPDATE SERVICE</li>
             </ul>
 
-            <!-- Action Buttons with Liquid Glass Design -->
+            <!-- Action Button with Telegram Logo & Updated Text -->
             <div class="btn-container">
-                <button class="btn btn-price" onclick="openModal()">Update Code Price $100</button>
-                <a href="https://t.me/Server_support_vai" target="_blank" class="btn btn-telegram">Send Payment Proof</a>
+                <a href="https://t.me/Server_support_vai" target="_blank" class="btn btn-telegram">
+                    <span class="btn-main-text">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.228-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.223-.74-1.451-.951-.585-.187-1.049-.286-1.008-.605.021-.166.241-.336.663-.51 2.597-1.13 4.331-1.87 5.202-2.22 2.476-1.001 2.987-1.174 3.325-1.179.074-.001.239.017.346.104.09.073.115.172.127.242.013.072.028.236.013.364z"/>
+                        </svg>
+                        Contact with Developer
+                    </span>
+                    <span class="sub-price-text">Full Extension Price - $75</span>
+                </a>
             </div>
         </div>
     </div>
-
-    <!-- Modal for Binance TRC20 Address -->
-    <div class="modal" id="paymentModal">
-        <div class="modal-content">
-            <h3>Binance Deposit Address</h3>
-            <div class="network-tag">Network: TRON (TRC20) ONLY</div>
-            
-            <div class="crypto-box" id="trc20Address">
-                TCWsYhjBnqgr8aquCS4z1sfuG8wweHuJa2
-            </div>
-
-            <button class="btn copy-btn" onclick="copyAddress()">Copy Wallet Address</button>
-            <div class="copy-alert" id="copyAlert">✓ Copied to clipboard successfully!</div>
-            <button class="btn close-btn" onclick="closeModal()">Close Window</button>
-        </div>
-    </div>
-
-    <script>
-        function openModal() {
-            document.getElementById('paymentModal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('paymentModal').style.display = 'none';
-            document.getElementById('copyAlert').style.display = 'none';
-        }
-
-        function copyAddress() {
-            const addressText = document.getElementById('trc20Address').innerText.trim();
-            navigator.clipboard.writeText(addressText).then(() => {
-                const alertBox = document.getElementById('copyAlert');
-                alertBox.style.display = 'block';
-                setTimeout(() => {
-                    alertBox.style.display = 'none';
-                }, 3000);
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
-        }
-    </script>
 
 </body>
 </html>
